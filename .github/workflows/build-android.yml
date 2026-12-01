@@ -51,8 +51,11 @@ jobs:
             -DLLAMA_OPENSSL=OFF \
             -DBUILD_SHARED_LIBS=ON \
             -DLLAMA_BUILD_TESTS=OFF \
+            -DLLAMA_BUILD_TOOLS=OFF \
             -DLLAMA_BUILD_EXAMPLES=OFF \
-            -DLLAMA_BUILD_SERVER=OFF
+            -DLLAMA_BUILD_SERVER=OFF \
+            -DLLAMA_BUILD_APP=OFF \
+            -DLLAMA_TOOLS_INSTALL=OFF
 
       - name: Compile engine
         working-directory: llama.cpp
@@ -65,7 +68,7 @@ jobs:
           cmake --install build-android --prefix install-android --config Release
           echo "Checking Android shared libraries:"
           find install-android -type f -name "*.so" -print
-          test -n "$(find install-android -type f -name '*.so' -print -quit)"
+          test -n "$(find install-android -type f -name 'libllama.so' -print -quit)"
 
       - name: Upload engine libraries
         uses: actions/upload-artifact@v4
